@@ -1,0 +1,250 @@
+.overview {
+	padding: 16px;
+	max-width: 1000px;
+	font-size: 14px;
+	line-height: 1.45;
+}
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 10px;
+}
+.overview button,
+.overview select,
+.overview input {
+	font: inherit;
+	color: inherit;
+}
+.tile {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 10px 14px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 10px;
+	background: transparent;
+	cursor: pointer;
+}
+.tile strong {
+	font-size: 24px;
+	line-height: 1.2;
+}
+.tile:hover {
+	background: rgba(128, 128, 128, 0.08);
+}
+.tile[aria-pressed="true"] {
+	border-color: currentColor;
+	background: rgba(128, 128, 128, 0.14);
+}
+.label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+	margin: 14px 0;
+}
+.search {
+	flex: 1 1 220px;
+	padding: 6px 12px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 8px;
+	background: transparent;
+}
+.tools select {
+	padding: 5px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 8px;
+	background: transparent;
+}
+.tools option {
+	color: initial;
+}
+.group h3 {
+	margin: 20px 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.group h3 button,
+.more {
+	padding: 0;
+	border: none;
+	background: transparent;
+	font-weight: inherit;
+	cursor: pointer;
+}
+.list,
+.compact,
+.sessions {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.list {
+	display: grid;
+	gap: 8px;
+}
+.compact {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 6px;
+}
+.card {
+	padding: 10px 14px;
+	border: 1px solid rgba(128, 128, 128, 0.25);
+	border-radius: 10px;
+}
+.list .card[data-state="working"] {
+	border-left: 4px solid #e5484d;
+}
+.list .card[data-state="attention"] {
+	border-left: 4px solid #f5a524;
+}
+.list .card[data-state="done"] {
+	border-left: 4px solid #30a46c;
+}
+.head {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+.name {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.name small {
+	display: block;
+	font-weight: 400;
+	opacity: 0.65;
+}
+.overview a {
+	color: inherit;
+	text-decoration: none;
+}
+.overview a:hover {
+	text-decoration: underline;
+}
+.sessions {
+	margin-top: 8px;
+}
+.sessions > li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 5px 0;
+	border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+.state {
+	flex: 0 0 120px;
+	font-size: 12px;
+}
+.title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.when {
+	font-size: 12px;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.ago {
+	display: inline-block;
+	min-width: 38px;
+	text-align: right;
+	opacity: 0.65;
+}
+.more {
+	margin-top: 4px;
+	font-size: 12px;
+	opacity: 0.75;
+}
+.empty {
+	padding: 16px;
+	opacity: 0.7;
+}
+.dot {
+	display: inline-block;
+	flex: none;
+	width: 9px;
+	height: 9px;
+	box-sizing: border-box;
+	border-radius: 50%;
+}
+.dot[data-state="working"] {
+	background: #e5484d;
+	animation: pulse 1.4s ease-in-out infinite;
+}
+.dot[data-state="attention"] {
+	background: #f5a524;
+	border-radius: 2px;
+}
+.dot[data-state="done"] {
+	background: #30a46c;
+}
+.dot[data-state="none"] {
+	border: 1.5px solid rgba(128, 128, 128, 0.7);
+}
+@keyframes pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.dot[data-state="working"] {
+		animation: none;
+	}
+}
+@media (max-width: 600px) {
+	.sessions > li {
+		flex-wrap: wrap;
+	}
+	.title {
+		flex-basis: 100%;
+		order: 3;
+	}
+	.state {
+		flex: 1;
+	}
+}
+.machines {
+	display: flex;
+	gap: 6px;
+	padding: 16px 16px 0;
+}
+.machines button {
+	padding: 4px 14px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 16px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+.machines button[aria-pressed="true"] {
+	border-color: currentColor;
+	background: rgba(128, 128, 128, 0.14);
+	font-weight: 600;
+}
+.machine {
+	margin-left: 8px;
+	padding: 1px 8px;
+	border: 1px solid rgba(128, 128, 128, 0.4);
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 400;
+}
+.failed {
+	margin: 12px 16px 0;
+	color: #e5484d;
+	overflow-wrap: anywhere;
+}

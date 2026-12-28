@@ -1,0 +1,65 @@
+.icon,
+.icon > span {
+	display: inline-flex;
+}
+.icon svg {
+	width: var(--semantic-dimension-size-icon);
+	height: var(--semantic-dimension-size-icon);
+}
+.icon > .open,
+[aria-expanded="true"] .icon > .folded {
+	display: none;
+}
+[aria-expanded="true"] .icon > .open {
+	display: inline-flex;
+}
+.icon[data-project-mark="working"] {
+	color: #e5484d;
+}
+.icon[data-project-mark="done"] {
+	color: #30a46c;
+}
+.dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+.dot[data-project-mark="working"] {
+	background: #e5484d;
+}
+.dot[data-project-mark="done"] {
+	background: #30a46c;
+}
+.icon[data-project-mark="attention"] {
+	color: #f5a524;
+}
+.icon[data-project-mark="none"] {
+	opacity: 0.45;
+}
+.dot[data-project-mark="attention"] {
+	background: #f5a524;
+	border-radius: 2px;
+}
+.dot[data-project-mark="working"] {
+	animation: pulse 1.4s ease-in-out infinite;
+}
+.end {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.time {
+	font-size: 11px;
+	opacity: 0.65;
+}
+@keyframes pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.dot[data-project-mark="working"] {
+		animation: none;
+	}
+}
