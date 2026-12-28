@@ -52,6 +52,10 @@ on; it is read anew each time.
 }
 ```
 
+> **Tip: ask your agent.** You don't have to write this by hand. In a session on that machine, say for example:
+> *"Add ~/clients to the Project Explorer plugin's folders. Read its README first and show me the file before you write it."*
+> The agent can also explain each setting. Read the file before you rely on it.
+
 - `folders`: more folders to start in, on every machine that has them.
 - `pis`: your other Pis, whose projects and sessions the overview shows beside this one's. `hostname` is what the
   machine calls itself, so the same file works on each; `ssh` a host in the `~/.ssh/config` of the user Pi runs as.
