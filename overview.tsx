@@ -57,11 +57,12 @@ function useOthers(read: ReadOthers | undefined): Others | undefined {
 
 /** Another Pi's projects, as this one's, with where they open. */
 function projectsAt({ name, url, places }: OtherPi): ProjectInfo[] {
-	const { pi, projects, sessions, archived } = rowsOfPlaces(places);
+	const { projects, sessions, archived } = rowsOfPlaces(places);
 	return projectsOf(projects, sessions, archived).map((project) => ({
 		...project,
 		machine: name,
-		base: `${url}/w/${pi}`,
+		// The address a place is found at by its id alone, wherever it lives.
+		base: `${url}/at/w`,
 	}));
 }
 

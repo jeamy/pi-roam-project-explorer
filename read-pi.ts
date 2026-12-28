@@ -13,7 +13,6 @@ db = sqlite3.connect("file:" + store + "?mode=ro", uri=True, timeout=5)
 rows = db.execute(
     'select workspace, kind, name, parent, touchedAt, attention, archivedAt, archived'
     ' from "pi.things.store:pi.things.workspaces"'
-    " where kind in ('pi.things.pi', 'pi.coding.project', 'pi.sessions.session')"
 )
 keys = ["id", "kind", "name", "parent", "touchedAt", "attention", "archivedAt", "archived"]
 print(json.dumps([dict(zip(keys, [*row[:7], bool(row[7])])) for row in rows]))

@@ -14,6 +14,9 @@ const PLACES = [
 	place("pi", "things.pi", ""),
 	place("shop", "coding.project", "pi"),
 	place("api", "coding.project", "shop"),
+	// An agent's session in another plugin's place counts for the project around that.
+	place("table", "other.seats", "api"),
+	place("agent", "sessions.session", "table", { touchedAt: 7 }),
 	place("run", "sessions.session", "api", { attention: "working", touchedAt: 9 }),
 	place("old", "sessions.session", "shop", { archivedAt: 3, archived: true }),
 	place("gone", "coding.project", "pi", { archivedAt: 4, archived: true }),
@@ -22,8 +25,7 @@ const PLACES = [
 ];
 
 it("reads projects, sessions and archived ones, and nothing inside an archived project", () => {
-	const { pi, projects, sessions, archived } = rowsOfPlaces(PLACES);
-	assert.equal(pi, "pi");
+	const { projects, sessions, archived } = rowsOfPlaces(PLACES);
 	assert.deepEqual(
 		projectsOf(projects, sessions, archived).map(({ id, state, where, sessions: own }) => [
 			id,
@@ -33,7 +35,7 @@ it("reads projects, sessions and archived ones, and nothing inside an archived p
 		]),
 		[
 			["shop", "done", "", "old"],
-			["api", "working", "shop", "run"],
+			["api", "working", "shop", "run,agent"],
 			["", "done", "", "loose"],
 		],
 	);

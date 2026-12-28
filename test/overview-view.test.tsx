@@ -144,7 +144,7 @@ it("shows the other Pi's sessions beside its own, chooses a Pi, and opens them t
 	try {
 		const { screen, user } = page;
 		const link = await screen.findByRole("link", { name: /neue features/ });
-		assert.equal(link.getAttribute("href"), "https://laptop.example/w/top/neue features");
+		assert.equal(link.getAttribute("href"), "https://laptop.example/at/w/neue features");
 		// The same tab at each press: the Pi's own name, and no `rel` that hides it from the browser.
 		assert.equal(link.getAttribute("target"), "pi laptop.example");
 		assert.equal(link.getAttribute("rel"), null);

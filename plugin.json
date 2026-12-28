@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "jeamy.project-explorer",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"title": "Project Explorer",
 	"description": "See every project by what its agents are doing, and browse the project folders of every machine you may use, with file contents and Git diffs.",
 	"requires": ["pi.sessions", "pi.environments", "pi.coding", "pi.files"]

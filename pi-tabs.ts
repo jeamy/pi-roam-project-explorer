@@ -7,7 +7,7 @@ const OPENED = "jeamy.project-explorer.opened";
 /** How long a tab has to answer: one in the background may be slow to wake. */
 const ANSWER_MS = 1_000;
 
-/** Shows place `id` of the Pi at `base` (`<origin>/w/<its top place>`) in that Pi's tab `tab`. Call it from a press. */
+/** Shows place `id` of the Pi at `base` (`<origin>/at/w`) in that Pi's tab `tab`. Call it from a press. */
 export function openInTab(base: string, id: string, tab: string, page: Window = window): void {
 	const url = `${base}/${id}`;
 	const { origin } = new URL(base);

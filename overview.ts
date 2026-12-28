@@ -1,5 +1,5 @@
 // The overview's data: every project with its own sessions, its state and when something last happened there. Plain
-// data, no page code. A session counts for the project right above it only, so one running session shows once.
+// data, no page code. A session counts for the nearest project above it only, so one running session shows once.
 
 export type State = "working" | "attention" | "done" | "none";
 export const STATES = ["working", "attention", "done", "none"] as const satisfies readonly State[];
@@ -68,8 +68,9 @@ export function projectsOf(
 		const at = parent !== undefined && known.has(parent) ? parent : "";
 		byProject.set(at, [...(byProject.get(at) ?? []), session]);
 	};
+	// A place of another kind between them (a plugin's, holding its agents) is no project of its own.
 	for (const { workspace: id, name, path, activity } of sessions)
-		add(path.at(-2)?.workspace, {
+		add(path.slice(0, -1).findLast((place) => known.has(place.workspace))?.workspace, {
 			...{ id, name, state: stateOf(activity?.attention), at: activity?.touchedAt ?? 0, archived: false },
 		});
 	for (const { workspace: id, name, parent, archivedAt: at } of archived)

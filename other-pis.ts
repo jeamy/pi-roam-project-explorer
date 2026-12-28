@@ -25,11 +25,10 @@ export type OtherPi = {
 /** What the kind's `others` answers: this Pi's own machine (empty: one not named above) and the other Pis. */
 export type Others = { readonly here: string; readonly others: readonly OtherPi[] };
 
-const PI = "pi.things.pi";
 const PROJECT = "pi.coding.project";
 const SESSION = "pi.sessions.session";
 
-/** The places in the form the overview reads its own Pi's in, and the id of the Pi's top place. */
+/** The places in the form the overview reads its own Pi's in. */
 export function rowsOfPlaces(places: readonly StoredPlace[]) {
 	const byId = new Map(places.map((place) => [place.id, place]));
 	const pathOf = (place: StoredPlace) => {
@@ -52,7 +51,6 @@ export function rowsOfPlaces(places: readonly StoredPlace[]) {
 		.filter((place) => place.kind === SESSION && place.archivedAt > 0 && byId.get(place.parent)?.archived !== true)
 		.map(({ id, name, parent, archivedAt }) => ({ workspace: id, name, parent, archivedAt }));
 	return {
-		pi: places.find((place) => place.kind === PI)?.id ?? "",
 		projects: live(PROJECT),
 		sessions: live(SESSION),
 		archived,

@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-project-explorer",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "See every project by what its agents are doing, and browse the project folders of every machine you may use, with file contents and Git diffs.",
 	"keywords": [
 		"pi-roam-plugin"
